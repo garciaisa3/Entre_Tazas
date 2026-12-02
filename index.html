@@ -1,80 +1,24 @@
 ﻿<!DOCTYPE html>
-<!--
-  ============================================================================
-  ENTRE TAZAS · Cafetería y repostería artesanal
-  ----------------------------------------------------------------------------
-  Proyecto · Evaluación #3
-  Sitio de cuatro vistas (Inicio, Menú, Especialidades, Nosotros) con catálogo
-  de productos, HTML5, CSS3 y JavaScript orientado a objetos (POO).
-
-  La cabecera y el footer se comparten en todas las vistas. El enrutador
-  (js/Router.js) muestra una vista a la vez usando el hash de la URL, así que
-  los botones Atrás y Adelante del navegador funcionan como en un libro.
-
-  Estructura del proyecto (todos los archivos separados y organizados):
-    index.html          -> Este archivo: estructura de las cuatro vistas.
-    css/base.css        -> Variables, reset, tipografía, botones y utilidades.
-    css/layout.css      -> Cabecera, hero, beneficios, especialidades, footer.
-    css/catalogo.css    -> Formulario, tarjetas de producto, bolsa y modal.
-    js/utilidades.js    -> Funciones auxiliares (escapar HTML, formatear, ids).
-    js/Producto.js      -> Clase Producto (atributos, validación, cálculos).
-    js/Almacen.js       -> Clase Almacen (localStorage).
-    js/Bolsa.js         -> Clase Bolsa (contador de compra).
-    js/Admin.js         -> Clase Admin (acceso con usuario y contraseña).
-    js/Catalogo.js      -> Clase Catalogo (CRUD + render de tarjetas).
-    js/Router.js        -> Clase Router (cambio de vistas con historial).
-    js/app.js           -> Conexión de eventos entre el HTML y las clases.
-    assets/img/*.jpg    -> Fotografías reales de los productos y secciones.
-    assets/img/*.svg    -> Ilustraciones de respaldo y favicon.
-
-  INTEGRANTES DEL GRUPO (REQUISITO 2):
-    Los datos reales del equipo están en el footer de esta página.
-    Para cambiarlos, buscar el comentario "REQUISITO 2" más abajo.
-  ============================================================================
--->
 <html lang="es">
 <head>
-  <!-- Juego de caracteres: permite tildes y la letra ñ sin problemas -->
   <meta charset="UTF-8">
-  <!-- Adapta el ancho al dispositivo para que el diseño responsive funcione -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Entre Tazas: cafetería y repostería artesanal. Catálogo de tortas, postres y cafés con carga, edición y eliminación de productos.">
   <title>Entre Tazas · Cafetería y repostería artesanal</title>
-
-  <!-- Icono que aparece en la pestaña del navegador -->
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-
-  <!--
-    Tipografías de Google Fonts:
-      - Playfair Display (serif editorial) para los títulos.
-      - DM Sans (sans-serif redondeada) para párrafos y botones.
-    Si no hay internet, el CSS usa tipografías del sistema como respaldo.
-  -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
-
-  <!-- Hojas de estilo, en orden: fundamentos -> estructura -> catálogo -->
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/catalogo.css">
 </head>
-
 <body>
-  <!-- Enlace de accesibilidad: solo es visible al navegar con la tecla Tab -->
   <a class="salto-contenido" href="#/menu">Saltar al catálogo</a>
-
-  <!-- ======================================================================
-       CABECERA / NAVEGACIÓN
-       Fija en la parte superior, con logo, enlaces, buscador, bolsa y CTA.
-       ====================================================================== -->
   <header class="cabecera">
     <div class="contenedor cabecera__interior">
-
-      <!-- Logo: icono circular + nombre de la cafetería + subtítulo -->
       <a class="marca" href="#/inicio" aria-label="Entre Tazas, ir al inicio">
         <span class="marca__icono" aria-hidden="true">
-          <!-- Icono de taza dibujado con SVG (sin imágenes externas) -->
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
                stroke-linecap="round" stroke-linejoin="round" focusable="false">
             <path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/>
@@ -87,10 +31,6 @@
           <small>Cafetería &amp; repostería</small>
         </span>
       </a>
-
-      <!-- Navegación principal: cada enlace cambia de VISTA (como una página
-           aparte). El enrutador de JavaScript muestra la sección elegida y
-           el navegador guarda el historial para poder volver o avanzar. -->
       <nav class="navegacion" aria-label="Navegación principal">
         <ul class="navegacion__lista">
           <li><a class="navegacion__enlace" href="#/inicio" aria-current="page">Inicio</a></li>
@@ -99,8 +39,6 @@
           <li><a class="navegacion__enlace" href="#/nosotros">Nosotros</a></li>
         </ul>
       </nav>
-
-      <!-- Acciones: buscador, bolsa con contador y botón principal -->
       <div class="cabecera__acciones">
         <button class="icono-boton" id="btn-buscar" type="button"
                 aria-label="Buscar productos" aria-expanded="false" aria-controls="buscador">
@@ -110,7 +48,6 @@
             <path d="m20 20-3.5-3.5"/>
           </svg>
         </button>
-
         <button class="icono-boton" id="btn-bolsa" type="button"
                 aria-label="Abrir la bolsa de compra" aria-expanded="false" aria-controls="bolsa-panel">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -118,15 +55,11 @@
             <path d="M6 8h12l1 12H5z"/>
             <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
           </svg>
-          <!-- Contador de unidades que hay en la bolsa -->
           <span class="icono-boton__contador" id="contador-bolsa">0</span>
         </button>
-
         <a class="boton boton--oscuro cabecera__cta" href="#/menu">Pedir Ahora</a>
       </div>
     </div>
-
-    <!-- Barra de búsqueda: oculta al inicio, el JS la muestra con el icono -->
     <div class="buscador" id="buscador" hidden>
       <div class="contenedor buscador__interior">
         <label class="sr-only" for="buscador-input">Buscar un producto del catálogo</label>
@@ -137,28 +70,13 @@
       </div>
     </div>
   </header>
-
   <main>
-    <!-- ====================================================================
-         HERO
-         Banda malva con bordes irregulares (SVG) y dos columnas:
-         texto + ilustración protagonista.
-         ==================================================================== -->
-    <!-- ====================================================================
-         VISTA 1: INICIO
-         Es la "página" de portada: solo el hero. El enrutador muestra una
-         vista a la vez; la cabecera y el footer quedan siempre visibles.
-         ==================================================================== -->
     <section class="hero vista" id="vista-inicio" data-vista="inicio" aria-labelledby="hero-titulo">
-
-      <!-- Borde superior tipo pincelada: crema arriba, ciruela debajo -->
       <svg class="hero__borde hero__borde--arriba" viewBox="0 0 1440 74"
            preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path d="M0 0H1440V26C1320 48 1200 14 1080 20C960 26 840 50 720 36C600 22 480 0 360 12C240 24 120 48 0 26Z"/>
       </svg>
-
       <div class="contenedor hero__interior">
-        <!-- Columna izquierda: texto y llamadas a la acción -->
         <div class="hero__texto">
           <p class="etiqueta">Horneado a diario</p>
           <h1 class="hero__titulo" id="hero-titulo">La vida es mejor con algo dulce</h1>
@@ -166,14 +84,11 @@
             Café de origen, tortas caseras y postres preparados cada mañana
             en nuestro pequeño obrador. Un rincón cálido para quedarse un rato más.
           </p>
-
           <div class="hero__acciones">
             <a class="boton boton--crema" href="#/menu">Explorar Menú</a>
             <a class="hero__enlace" href="#/especialidades">Ver especialidades →</a>
           </div>
         </div>
-
-        <!-- Columna derecha: fotografía + sello circular -->
         <div class="hero__imagen">
           <img class="hero__foto" src="assets/img/coffee y ponque.jpg"
                alt="Taza de café recién servido junto a un ponqué casero" width="564" height="749">
@@ -184,25 +99,14 @@
           </span>
         </div>
       </div>
-
-      <!-- Borde inferior tipo pincelada -->
       <svg class="hero__borde hero__borde--abajo" viewBox="0 0 1440 74"
            preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path d="M0 74V40C120 12 240 52 360 38C480 24 600 4 720 20C840 36 960 58 1080 40C1200 22 1320 48 1440 30V74Z"/>
       </svg>
     </section>
-
-    <!-- ====================================================================
-         VISTA 2: MENÚ / CATÁLOGO
-         Zona funcional del proyecto:
-           - Barra de administración (con clave) para crear, editar y eliminar.
-           - Formulario (oculto hasta iniciar sesión como administrador).
-           - Vitrina donde se dibujan las tarjetas (HTML generado por JS).
-         ==================================================================== -->
     <section class="menu vista" id="vista-menu" data-vista="menu"
              aria-labelledby="menu-titulo" hidden>
       <div class="contenedor">
-
         <header class="seccion__cabecera">
           <p class="etiqueta">Catálogo</p>
           <h2 class="seccion__titulo" id="menu-titulo">Nuestro menú del día</h2>
@@ -211,18 +115,10 @@
             Agrega lo que quieras a la bolsa y revisa el total cuando quieras.
           </p>
         </header>
-
-        <!-- ------------------------------------------------------------
-             BARRA DE ADMINISTRACIÓN
-             El visitante solo puede ver el menú y comprar. Los botones de
-             crear, editar y eliminar aparecen únicamente después de iniciar
-             sesión con el usuario y la clave de administración.
-             ------------------------------------------------------------ -->
         <div class="admin-barra" id="admin-barra">
           <p class="admin-barra__estado" id="admin-estado">
             Estás viendo el menú como visitante.
           </p>
-
           <div class="admin-barra__acciones">
             <button class="boton boton--fantasma" id="btn-admin-entrar" type="button">
               Administrar
@@ -232,27 +128,14 @@
             </button>
           </div>
         </div>
-
         <div class="menu__diseno menu__diseno--publico" id="menu-diseno">
-
-          <!-- ------------------------------------------------------------
-               PANEL DEL FORMULARIO (SOLO ADMINISTRADORES)
-               Un solo formulario sirve para CREAR y para EDITAR. El JS lo
-               muestra al iniciar sesión y cambia los textos y el botón cuando
-               se pulsa "Editar" en una tarjeta.
-               ------------------------------------------------------------ -->
           <aside class="panel-formulario" id="panel-formulario"
                  aria-labelledby="titulo-formulario" hidden>
             <div class="panel-formulario__cabecera">
               <h3 id="titulo-formulario">Nuevo producto</h3>
               <p id="subtitulo-formulario">Completa los datos para añadirlo al catálogo.</p>
             </div>
-
-            <!-- novalidate: desactivamos los mensajes del navegador para usar
-                 los nuestros, que son más claros y se muestran bajo cada campo. -->
             <form class="formulario" id="form-producto" novalidate>
-
-              <!-- Campo: nombre del producto -->
               <div class="campo">
                 <label class="campo__etiqueta" for="nombre">Nombre del producto</label>
                 <input class="campo__control" id="nombre" name="nombre" type="text"
@@ -260,8 +143,6 @@
                        aria-describedby="error-nombre" required>
                 <p class="campo__error" id="error-nombre" data-error="nombre"></p>
               </div>
-
-              <!-- Fila doble: precio y stock -->
               <div class="campos-dobles">
                 <div class="campo">
                   <label class="campo__etiqueta" for="precio">Precio (USD)</label>
@@ -269,7 +150,6 @@
                          inputmode="decimal" placeholder="4,50" aria-describedby="error-precio" required>
                   <p class="campo__error" id="error-precio" data-error="precio"></p>
                 </div>
-
                 <div class="campo">
                   <label class="campo__etiqueta" for="stock">Stock</label>
                   <input class="campo__control" id="stock" name="stock" type="number"
@@ -278,8 +158,6 @@
                   <p class="campo__error" id="error-stock" data-error="stock"></p>
                 </div>
               </div>
-
-              <!-- Campo: URL de la imagen + vista previa -->
               <div class="campo">
                 <label class="campo__etiqueta" for="imagen">URL de la imagen</label>
                 <div class="campo__grupo">
@@ -293,14 +171,11 @@
                   Acepta enlaces http(s) o rutas locales. Si la dejas vacía usaremos una ilustración por defecto.
                 </p>
                 <p class="campo__error" id="error-imagen" data-error="imagen"></p>
-
                 <div class="vista-previa">
                   <img id="vista-previa-imagen" src="assets/img/producto-por-defecto.svg"
                        alt="Vista previa de la imagen del producto">
                 </div>
               </div>
-
-              <!-- Campo: descripción -->
               <div class="campo">
                 <label class="campo__etiqueta" for="descripcion">Descripción</label>
                 <textarea class="campo__control" id="descripcion" name="descripcion" rows="3"
@@ -308,23 +183,13 @@
                           aria-describedby="error-descripcion" required></textarea>
                 <p class="campo__error" id="error-descripcion" data-error="descripcion"></p>
               </div>
-
-              <!-- Botones: guardar (crear o actualizar) y cancelar edición -->
               <div class="formulario__acciones">
                 <button class="boton boton--oscuro" id="btn-guardar" type="submit">Guardar producto</button>
                 <button class="boton boton--fantasma" id="btn-cancelar" type="button" hidden>Cancelar</button>
               </div>
-
               <p class="formulario__nota">Los datos se guardan automáticamente en este navegador.</p>
             </form>
           </aside>
-
-          <!-- ------------------------------------------------------------
-               VITRINA DE PRODUCTOS
-               El contenedor #lista-productos se rellena desde Catalogo.js.
-               El bloque .estado-vacio aparece cuando no hay productos o
-               cuando la búsqueda no encuentra coincidencias.
-               ------------------------------------------------------------ -->
           <div class="vitrina" aria-labelledby="vitrina-titulo">
             <div class="vitrina__barra">
               <h3 class="vitrina__titulo" id="vitrina-titulo">
@@ -335,11 +200,7 @@
                 0 productos · 0 unidades en stock
               </p>
             </div>
-
-            <!-- Aquí se insertan las tarjetas generadas por JavaScript -->
             <div class="productos" id="lista-productos"></div>
-
-            <!-- Mensaje que se muestra si el catálogo está vacío -->
             <div class="estado-vacio" id="estado-vacio" hidden>
               <h3 class="estado-vacio__titulo">Todavía no hay productos</h3>
               <p class="estado-vacio__texto">Vuelve pronto para ver las novedades del día.</p>
@@ -348,18 +209,9 @@
         </div>
       </div>
     </section>
-
-    <!-- ====================================================================
-         VISTA 3: ESPECIALIDADES
-         Barra de beneficios + las tres tarjetas altas con foto real.
-         ==================================================================== -->
     <div class="vista" id="vista-especialidades" data-vista="especialidades" hidden>
-
-      <!-- Barra de beneficios: dos bloques con icono circular pastel -->
       <section class="beneficios" aria-label="Nuestros beneficios">
         <div class="contenedor beneficios__grid">
-
-          <!-- Beneficio 1: producto recién horneado -->
           <article class="beneficio">
             <span class="beneficio__icono" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
@@ -373,8 +225,6 @@
               <p class="beneficio__texto">Preparado cada mañana con amor.</p>
             </div>
           </article>
-
-          <!-- Beneficio 2: ingredientes de calidad -->
           <article class="beneficio">
             <span class="beneficio__icono" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
@@ -390,21 +240,14 @@
           </article>
         </div>
       </section>
-
-      <!-- Tres tarjetas altas con distinto fondo pastel, foto centrada,
-           frase corta y botón circular con flecha. -->
       <section class="especialidades" aria-labelledby="especialidades-titulo">
       <div class="contenedor">
-
         <header class="seccion__cabecera seccion__cabecera--centrada">
           <p class="etiqueta">Especialidades</p>
           <h2 class="seccion__titulo" id="especialidades-titulo">Lo que más nos piden</h2>
           <p class="seccion__texto">Tres familias de sabores que salen cada mañana de nuestro obrador.</p>
         </header>
-
         <div class="especialidades__grid">
-
-          <!-- Tarjeta 1: fondo rosa pastel -->
           <article class="especialidad especialidad--rosa">
             <h3 class="especialidad__titulo">Pasteles Clásicos</h3>
             <div class="especialidad__figura">
@@ -416,8 +259,6 @@
               <a class="especialidad__flecha" href="#/menu" aria-label="Ver los pasteles clásicos en el menú">→</a>
             </div>
           </article>
-
-          <!-- Tarjeta 2: fondo crema vainilla -->
           <article class="especialidad especialidad--vainilla">
             <h3 class="especialidad__titulo">Postres Artesanales</h3>
             <div class="especialidad__figura">
@@ -429,8 +270,6 @@
               <a class="especialidad__flecha" href="#/menu" aria-label="Ver los postres artesanales en el menú">→</a>
             </div>
           </article>
-
-          <!-- Tarjeta 3: fondo lila / lavanda -->
           <article class="especialidad especialidad--lila">
             <h3 class="especialidad__titulo">Creaciones Especiales</h3>
             <div class="especialidad__figura">
@@ -445,14 +284,8 @@
         </div>
       </div>
       </section>
-    </div><!-- /vista-especialidades -->
-
-    <!-- ====================================================================
-         VISTA 4: NOSOTROS
-         Historia breve de la marca + la sección de café en dos columnas.
-         ==================================================================== -->
+    </div>
     <div class="vista" id="vista-nosotros" data-vista="nosotros" hidden>
-
       <section class="nosotros" aria-labelledby="nosotros-titulo">
         <div class="contenedor">
           <header class="seccion__cabecera seccion__cabecera--centrada">
@@ -464,7 +297,6 @@
               con recetas de familia y café de origen.
             </p>
           </header>
-
           <ul class="nosotros__valores">
             <li>Recetas de familia, sin atajos.</li>
             <li>Horneado diario en tandas pequeñas.</li>
@@ -472,66 +304,45 @@
           </ul>
         </div>
       </section>
-
-      <!-- Sección de café: dos columnas, foto con marco degradado a la
-           izquierda y texto con lista de características a la derecha. -->
       <section class="cafe" aria-labelledby="cafe-titulo">
         <div class="contenedor cafe__interior">
-
           <div class="cafe__marco">
             <img src="assets/img/Café unido_.jpg"
                  alt="Taza de café con latte art sobre un platillo blanco" width="736" height="736">
           </div>
-
-        <div class="cafe__texto">
-          <p class="etiqueta">Nuestro café</p>
-          <h2 class="seccion__titulo" id="cafe-titulo">El acompañante perfecto en cada momento</h2>
-          <p class="cafe__parrafo">
-            Trabajamos con espresso de origen y leche vaporizada al punto exacto.
-            Desde un latte cremoso hasta un café filtrado suave, cada taza está pensada
-            para acompañar lo dulce sin taparlo.
-          </p>
-
-          <ul class="cafe__lista">
-            <li>Granos tostados por un pequeño productor local.</li>
-            <li>Espresso, cortado, latte y café filtrado.</li>
-            <li>Leches vegetales disponibles sin costo extra.</li>
-          </ul>
-
-          <a class="boton boton--oscuro" href="#/menu">Descubrir Cafés</a>
+          <div class="cafe__texto">
+            <p class="etiqueta">Nuestro café</p>
+            <h2 class="seccion__titulo" id="cafe-titulo">El acompañante perfecto en cada momento</h2>
+            <p class="cafe__parrafo">
+              Trabajamos con espresso de origen y leche vaporizada al punto exacto.
+              Desde un latte cremoso hasta un café filtrado suave, cada taza está pensada
+              para acompañar lo dulce sin taparlo.
+            </p>
+            <ul class="cafe__lista">
+              <li>Granos tostados por un pequeño productor local.</li>
+              <li>Espresso, cortado, latte y café filtrado.</li>
+              <li>Leches vegetales disponibles sin costo extra.</li>
+            </ul>
+            <a class="boton boton--oscuro" href="#/menu">Descubrir Cafés</a>
+          </div>
         </div>
-      </div>
       </section>
-    </div><!-- /vista-nosotros -->
+    </div>
   </main>
-
-  <!-- ======================================================================
-       FOOTER
-       Banda ciruela con borde superior pincelado, cuatro columnas,
-       datos de los integrantes y línea legal final.
-       ====================================================================== -->
   <footer class="pie" id="contacto">
-
-    <!-- Borde superior pincelado: crema arriba, ciruela debajo -->
     <svg class="pie__borde" viewBox="0 0 1440 62" preserveAspectRatio="none"
          aria-hidden="true" focusable="false">
       <path d="M0 0H1440V22C1320 44 1200 10 1080 16C960 22 840 46 720 32C600 18 480 -4 360 8C240 20 120 44 0 22Z"
             fill="#F6ECE6"/>
     </svg>
-
     <div class="contenedor">
-
-      <!-- Cuatro columnas: marca, enlaces, atención y contacto -->
       <div class="pie__columnas">
-
-        <!-- Columna 1: logo, descripción y redes sociales -->
         <div>
           <span class="pie__logo">Entre Tazas</span>
           <p class="pie__descripcion">
             Cafetería y repostería artesanal. Horneamos cada mañana y servimos
             café de origen en un espacio cálido, pensado para quedarse.
           </p>
-
           <div class="pie__redes" aria-label="Redes sociales">
             <a class="pie__red" href="#" aria-label="Instagram de Entre Tazas">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
@@ -554,8 +365,6 @@
             </a>
           </div>
         </div>
-
-        <!-- Columna 2: enlaces rápidos -->
         <div>
           <h3 class="pie__titulo">Enlaces Rápidos</h3>
           <ul class="pie__lista">
@@ -565,8 +374,6 @@
             <li><a href="#/nosotros">Nosotros</a></li>
           </ul>
         </div>
-
-        <!-- Columna 3: atención al cliente -->
         <div>
           <h3 class="pie__titulo">Atención al Cliente</h3>
           <ul class="pie__lista">
@@ -576,8 +383,6 @@
             <li><a href="#/menu">Política de privacidad</a></li>
           </ul>
         </div>
-
-        <!-- Columna 4: datos de contacto ficticios -->
         <div>
           <h3 class="pie__titulo">Visítanos</h3>
           <address class="pie__direccion">
@@ -588,14 +393,6 @@
           </address>
         </div>
       </div>
-
-      <!-- ================================================================
-           REQUISITO 2: DATOS DE LOS INTEGRANTES DEL GRUPO
-           ------------------------------------------------------------------
-           Grupo de 2 integrantes: Nombre, Apellido, Cédula y Sección.
-           Para cambiar un dato, editar el texto dentro de cada <span>.
-           Mantener la estructura (clases) para conservar el diseño.
-           ================================================================ -->
       <div class="pie__equipo">
         <h3 class="pie__titulo">Equipo de desarrollo</h3>
         <ul class="integrantes">
@@ -611,29 +408,19 @@
           </li>
         </ul>
       </div>
-
-      <!-- Línea legal final -->
       <div class="pie__legal">
         <p>© <span id="anio">2026</span> Entre Tazas. Todos los derechos reservados.</p>
         <p>Proyecto académico · Evaluación #3</p>
       </div>
     </div>
   </footer>
-
-  <!-- ======================================================================
-       PANEL DE LA BOLSA
-       Se abre con el icono de la bolsa de la cabecera.
-       ====================================================================== -->
   <aside class="bolsa" id="bolsa-panel" aria-labelledby="bolsa-titulo" hidden>
     <div class="bolsa__cabecera">
       <h2 id="bolsa-titulo">Tu bolsa</h2>
       <button class="bolsa__cerrar" id="bolsa-cerrar" type="button" aria-label="Cerrar la bolsa">×</button>
     </div>
-
-    <!-- Lista de productos agregados (la genera el JavaScript) -->
     <ul class="bolsa__lista" id="bolsa-lista"></ul>
     <p class="bolsa__vacio" id="bolsa-vacio">Todavía no agregaste productos.</p>
-
     <div class="bolsa__pie" id="bolsa-pie" hidden>
       <div class="bolsa__total">
         <span>Total estimado</span>
@@ -645,12 +432,6 @@
       </div>
     </div>
   </aside>
-
-  <!-- ======================================================================
-       MODAL DE CONFIRMACIÓN PARA ELIMINAR
-       Se usa el elemento nativo <dialog>. El formulario con method="dialog"
-       devuelve el valor del botón pulsado en dialog.returnValue.
-       ====================================================================== -->
   <dialog class="modal" id="modal-eliminar" aria-labelledby="modal-titulo">
     <form method="dialog" class="modal__caja">
       <h2 id="modal-titulo">¿Eliminar producto?</h2>
@@ -664,32 +445,21 @@
       </div>
     </form>
   </dialog>
-
-  <!-- ======================================================================
-       DIÁLOGO DE ACCESO DE ADMINISTRACIÓN
-       Pide usuario y clave antes de mostrar el formulario de productos.
-       Credenciales del proyecto: usuario "Admin" y clave "123456".
-       ====================================================================== -->
   <dialog class="modal" id="dialogo-admin" aria-labelledby="admin-titulo">
     <form class="modal__caja" id="form-admin">
       <h2 id="admin-titulo">Acceso de administración</h2>
       <p>Solo el personal autorizado puede crear, editar o eliminar productos.</p>
-
       <div class="campo">
         <label class="campo__etiqueta" for="admin-usuario">Usuario</label>
         <input class="campo__control" id="admin-usuario" name="usuario" type="text"
                autocomplete="username" spellcheck="false" required>
       </div>
-
       <div class="campo">
         <label class="campo__etiqueta" for="admin-clave">Contraseña</label>
         <input class="campo__control" id="admin-clave" name="clave" type="password"
                autocomplete="current-password" required>
       </div>
-
-      <!-- Mensaje que aparece si el usuario o la clave no coinciden -->
       <p class="campo__error" id="error-admin" role="alert"></p>
-
       <div class="modal__acciones">
         <button class="boton boton--fantasma" id="btn-admin-cancelar" type="button">
           Cancelar
@@ -698,67 +468,41 @@
       </div>
     </form>
   </dialog>
-
-  <!-- ======================================================================
-       MODAL DE COMPRA (DATOS DE ENVÍO)
-       Se abre al pulsar "Comprar" en la bolsa. Pide los datos de envío
-       y al confirmar simula la compra con un mensaje de éxito.
-       ====================================================================== -->
   <dialog class="modal" id="modal-compra" aria-labelledby="compra-titulo">
     <form class="modal__caja" id="form-compra" novalidate>
       <h2 id="compra-titulo">Finalizar compra</h2>
       <p class="compra__resumen" id="compra-resumen" aria-live="polite"></p>
-
       <div class="campo">
         <label class="campo__etiqueta" for="compra-nombre">Nombre completo</label>
         <input class="campo__control" id="compra-nombre" name="nombre" type="text"
                autocomplete="name" required aria-describedby="error-compra-nombre">
         <p class="campo__error" id="error-compra-nombre" data-error="nombre"></p>
       </div>
-
       <div class="campo">
         <label class="campo__etiqueta" for="compra-email">Correo electrónico</label>
         <input class="campo__control" id="compra-email" name="email" type="email"
                autocomplete="email" required aria-describedby="error-compra-email">
         <p class="campo__error" id="error-compra-email" data-error="email"></p>
       </div>
-
       <div class="campo">
         <label class="campo__etiqueta" for="compra-telefono">Teléfono</label>
         <input class="campo__control" id="compra-telefono" name="telefono" type="tel"
                autocomplete="tel" placeholder="+58 412 000 0000" required aria-describedby="error-compra-telefono">
         <p class="campo__error" id="error-compra-telefono" data-error="telefono"></p>
       </div>
-
       <div class="campo">
         <label class="campo__etiqueta" for="compra-direccion">Dirección de envío</label>
         <textarea class="campo__control" id="compra-direccion" name="direccion" rows="3"
                   autocomplete="street-address" required aria-describedby="error-compra-direccion"></textarea>
         <p class="campo__error" id="error-compra-direccion" data-error="direccion"></p>
       </div>
-
       <div class="modal__acciones">
         <button class="boton boton--fantasma" type="button" id="btn-compra-cancelar">Cancelar</button>
         <button class="boton boton--crema" type="submit">Confirmar pedido</button>
       </div>
     </form>
   </dialog>
-
-  <!-- Contenedor donde aparecen los avisos flotantes (toasts) -->
   <div class="avisos" id="avisos" aria-live="polite" aria-atomic="false"></div>
-
-  <!-- ======================================================================
-       SCRIPTS
-       Se cargan al final del body y en orden de dependencia:
-         1. Utilidades (funciones base).
-         2. Producto (clase del modelo).
-         3. Almacen (persistencia).
-         4. Bolsa (contador de compra).
-         5. Admin (acceso con usuario y clave).
-         6. Catalogo (colección + render).
-         7. Router (cambio de vistas con historial).
-         8. app (conexión de eventos).
-       ====================================================================== -->
   <script src="js/utilidades.js"></script>
   <script src="js/Producto.js"></script>
   <script src="js/Almacen.js"></script>

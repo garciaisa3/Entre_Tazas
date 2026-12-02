@@ -1,127 +1,53 @@
-/* ==========================================================================
-   ENTRE TAZAS · base.css
-   --------------------------------------------------------------------------
-   Fundamentos visuales del sitio. Aquí se define TODO lo que se repite:
-     1. Variables de diseño (paleta, superficies, sombras, radios, transiciones).
-     2. Reinicio (reset) y estilos base de las etiquetas.
-     3. Utilidades reutilizables (contenedor, etiqueta, texto solo para lectores).
-     4. Botones tipo píldora e iconos.
-     5. Accesibilidad y animaciones.
-
-   Dirección estética (brief de la evaluación):
-     - Superficies claras limpias (blanco puro + crema #FFF6EB).
-     - Superficies oscuras moradas profundas (#2D1B4E, #462C7D) para las
-       tarjetas destacadas: contraste marcado con los fondos claros.
-     - Acentos morados y rosas (magenta #831C91, frambuesa #D552A3,
-       rosa brillante #FF70BF) en insignias, estados activos y detalles.
-     - Bordes muy redondeados en tarjetas y tipo píldora en botones.
-     - Serif clásica para títulos (Playfair Display) y sans limpia para
-       etiquetas, precios y botones (DM Sans).
-   ========================================================================== */
-
-/* --------------------------------------------------------------------------
-   1) VARIABLES DE DISEÑO
-   Se declaran en :root para que layout.css y catalogo.css las compartan.
-   Cambiar un valor aquí lo cambia en TODO el sitio.
-   -------------------------------------------------------------------------- */
 :root {
-  /* --- 1.1 Superficies claras -------------------------------------------
-     El sitio alterna blanco puro con crema cálido. La crema es el fondo
-     general de la página; el blanco se reserva para las tarjetas y paneles,
-     de modo que "floten" con una sombra muy suave. */
-  --crema: #FFF6EB;          /* Fondo general cálido de la página */
-  --crema-clara: #FFF6EB;    /* Texto claro sobre superficies oscuras */
-  --crema-hondo: #F6ECE6;    /* Franja alterna y fondos de campos */
-  --blanco: #FFFFFF;         /* Tarjetas y paneles sobre la crema */
-
-  /* --- 1.2 Superficies oscuras ------------------------------------------
-     Morados profundos tipo "espresso-morado". Son las superficies que dan
-     el contraste fuerte de la referencia: hero, especialidades, footer,
-     bolsa de compra y barra de administración. */
-  --morado-noche: #2D1B4E;   /* Tarjeta oscura principal */
-  --morado-profundo: #241339;/* Fondo oscuro más cerrado (degradados) */
-  --morado: #462C7D;         /* Morado de marca: botones y enlaces */
-  --ciruela: #3A2350;        /* Variante intermedia para degradados */
-  --ciruela-oscura: #2A1730; /* Variante espresso-morada */
-
-  /* --- 1.3 Acentos morados y rosas --------------------------------------
-     Se usan en insignias, focos, estados activos, precios y detalles
-     decorativos. Nunca como fondo de bloques grandes. */
-  --magenta: #831C91;        /* Acento intenso: foco, enlaces, insignias */
-  --frambuesa: #D552A3;      /* Rosa frambuesa: hover y bordes activos */
-  --rosa-brillo: #FF70BF;    /* Rosa brillante: detalles sobre fondo oscuro */
-  --rosa-pastel: #ECCBD3;    /* Rosa pastel: fondos suaves y hover */
-  --rosa-suave: #F9E4EC;     /* Rosa casi blanco: relleno de hover */
-  --vainilla: #F3E5DB;       /* Crema tostado: fondos de imagen y campos */
-  --lila: #D6C3D4;           /* Lavanda: acento secundario */
-
-  /* --- 1.4 Texto -------------------------------------------------------- */
-  --tinta: #2D1B4E;          /* Texto principal (morado tinta, no negro) */
-  --tinta-suave: #6E5C77;    /* Párrafos y texto secundario */
-  --tinta-tenue: #8E7C95;    /* Ayudas, notas y texto de tercer nivel */
-  --sobre-oscuro: #FFF6EB;   /* Texto principal sobre superficies oscuras */
-  --sobre-oscuro-suave: rgba(255, 246, 235, 0.74); /* Texto secundario oscuro */
-  --sobre-oscuro-tenue: rgba(255, 246, 235, 0.55); /* Texto terciario oscuro */
-
-  /* --- 1.5 Colores semánticos ------------------------------------------ */
-  --rojo: #A63B4B;           /* Acciones destructivas (eliminar) */
-  --verde: #3F6B4A;          /* Estado "disponible" */
-  --ambar: #9A5B1F;          /* Estado "stock bajo" */
-
-  /* --- 1.6 Sombras ------------------------------------------------------
-     Todas llevan tinte morado en lugar de negro puro: la profundidad se
-     siente cálida y coherente con la paleta. */
+  --crema: #FFF6EB;
+  --crema-clara: #FFF6EB;
+  --crema-hondo: #F6ECE6;
+  --blanco: #FFFFFF;
+  --morado-noche: #2D1B4E;
+  --morado-profundo: #241339;
+  --morado: #462C7D;
+  --ciruela: #3A2350;
+  --ciruela-oscura: #2A1730;
+  --magenta: #831C91;
+  --frambuesa: #D552A3;
+  --rosa-brillo: #FF70BF;
+  --rosa-pastel: #ECCBD3;
+  --rosa-suave: #F9E4EC;
+  --vainilla: #F3E5DB;
+  --lila: #D6C3D4;
+  --tinta: #2D1B4E;
+  --tinta-suave: #6E5C77;
+  --tinta-tenue: #8E7C95;
+  --sobre-oscuro: #FFF6EB;
+  --sobre-oscuro-suave: rgba(255, 246, 235, 0.74);
+  --sobre-oscuro-tenue: rgba(255, 246, 235, 0.55);
+  --rojo: #A63B4B;
+  --verde: #3F6B4A;
+  --ambar: #9A5B1F;
   --sombra-suave: 0 18px 40px -26px rgba(45, 27, 78, 0.30);
   --sombra-media: 0 26px 60px -30px rgba(45, 27, 78, 0.38);
   --sombra-fuerte: 0 40px 90px -40px rgba(36, 19, 57, 0.55);
   --sombra-oscura: 0 30px 70px -34px rgba(20, 8, 35, 0.70);
-  --sombra-brillo: 0 0 0 4px rgba(213, 82, 163, 0.18); /* Anillo de foco rosa */
-
-  /* --- 1.7 Radios -------------------------------------------------------
-     Radios grandes en contenedores y píldora completa en controles. */
-  --radio-xl: 36px;          /* Hero, paneles y tarjetas de especialidad */
-  --radio-tarjeta: 28px;     /* Tarjetas de producto y beneficios */
-  --radio-media: 20px;       /* Imágenes dentro de tarjetas */
-  --radio-chica: 14px;       /* Campos de formulario */
-  --radio-boton: 999px;      /* Botones, buscador y pastillas */
-
-  /* --- 1.8 Transiciones -------------------------------------------------
-     Curva suave con un pequeño "overshoot" perceptivo: los cambios de
-     hover se sienten vivos pero no bruscos. */
+  --sombra-brillo: 0 0 0 4px rgba(213, 82, 163, 0.18);
+  --radio-xl: 36px;
+  --radio-tarjeta: 28px;
+  --radio-media: 20px;
+  --radio-chica: 14px;
+  --radio-boton: 999px;
   --transicion: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
   --transicion-lenta: 460ms cubic-bezier(0.2, 0.8, 0.2, 1);
-
-  /* --- 1.9 Degradados ---------------------------------------------------
-     Los degradados oscuros aportan riqueza a las superficies moradas sin
-     necesidad de imágenes. El rosa se reserva para acentos. */
   --degradado-oscuro: linear-gradient(150deg, #3E2668 0%, #2D1B4E 58%, #241339 100%);
   --degradado-morado: linear-gradient(135deg, #462C7D 0%, #2D1B4E 100%);
   --degradado-rosa: linear-gradient(135deg, #831C91 0%, #D552A3 100%);
-
-  /* --- 1.10 Medidas de layout ------------------------------------------ */
   --ancho-max: 1180px;
   --espacio-lateral: clamp(20px, 4vw, 48px);
-
-  /* --- 1.11 Tipografías -------------------------------------------------
-     Serif editorial para títulos; sans geométrica para interfaz. Ambas con
-     respaldo local por si el navegador no tiene internet. */
   --fuente-titulos: 'Playfair Display', 'Lora', Georgia, 'Times New Roman', serif;
   --fuente-texto: 'DM Sans', 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
-/* --------------------------------------------------------------------------
-   2) REINICIO Y ESTILOS BASE
-   -------------------------------------------------------------------------- */
-*,
-*::before,
-*::after {
-  box-sizing: border-box; /* El padding y el borde no agrandan las cajas */
-}
+*, *::before, *::after { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;   /* Desplazamiento suave al navegar entre vistas */
-  scroll-padding-top: 110px; /* La cabecera fija no tapa los títulos */
-}
+html { scroll-behavior: smooth; scroll-padding-top: 110px; }
 
 body {
   margin: 0;
@@ -131,16 +57,11 @@ body {
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden; /* Corta desbordes decorativos horizontales */
+  overflow-x: hidden;
 }
 
-/* La selección de texto usa el rosa de marca: detalle cálido y romántico */
-::selection {
-  background-color: var(--rosa-brillo);
-  color: var(--morado-profundo);
-}
+::selection { background-color: var(--rosa-brillo); color: var(--morado-profundo); }
 
-/* Los títulos usan la serif editorial con un interletraje ligeramente cerrado */
 h1, h2, h3, h4, h5, h6 {
   margin: 0;
   font-family: var(--fuente-titulos);
@@ -148,86 +69,27 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.12;
   color: var(--tinta);
   letter-spacing: -0.015em;
-  text-wrap: balance; /* Evita palabras huérfanas en los títulos */
+  text-wrap: balance;
 }
 
-p {
-  margin: 0;
-}
+p { margin: 0; }
 
-/* Los controles heredan la tipografía y el color del sitio */
-button,
-input,
-textarea,
-select {
-  font-family: inherit;
-  font-size: inherit;
-  color: inherit;
-}
+button, input, textarea, select { font-family: inherit; font-size: inherit; color: inherit; }
 
-img,
-svg {
-  max-width: 100%;
-  display: block;
-}
+img, svg { max-width: 100%; display: block; }
 
-ul,
-ol {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+ul, ol { margin: 0; padding: 0; list-style: none; }
 
-a {
-  color: var(--magenta);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
+a { color: var(--magenta); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
-/* [hidden] gana siempre: así el JS puede ocultar cualquier elemento */
-[hidden] {
-  display: none !important;
-}
+[hidden] { display: none !important; }
 
-code {
-  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
-  font-size: 0.88em;
-  background: rgba(131, 28, 145, 0.08);
-  color: var(--morado);
-  padding: 2px 7px;
-  border-radius: 6px;
-}
+code { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size: 0.88em; background: rgba(131, 28, 145, 0.08); color: var(--morado); padding: 2px 7px; border-radius: 6px; }
 
-/* --------------------------------------------------------------------------
-   3) UTILIDADES
-   -------------------------------------------------------------------------- */
+.contenedor { width: 100%; max-width: var(--ancho-max); margin-inline: auto; padding-inline: var(--espacio-lateral); }
 
-/* Contenedor centrado con ancho máximo. Todas las secciones lo usan. */
-.contenedor {
-  width: 100%;
-  max-width: var(--ancho-max);
-  margin-inline: auto;
-  padding-inline: var(--espacio-lateral);
-}
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
-/* Texto que solo leen los lectores de pantalla (no se ve en la página). */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* --------------------------------------------------------------------------
-   ETIQUETA / INSIGNIA
-   Pequeña píldora superior ("CATÁLOGO", "ESPECIALIDADES"...). En lugar de
-   una línea decorativa usa un punto rosa: se lee como insignia moderna.
-   -------------------------------------------------------------------------- */
 .etiqueta {
   display: inline-flex;
   align-items: center;
@@ -245,17 +107,8 @@ code {
   text-transform: uppercase;
 }
 
-/* Punto rosa que precede al texto de la insignia */
-.etiqueta::before {
-  content: "";
-  flex: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: currentColor;
-}
+.etiqueta::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background-color: currentColor; }
 
-/* Enlace "saltar al contenido" para navegación con teclado */
 .salto-contenido {
   position: fixed;
   top: 12px;
@@ -272,16 +125,8 @@ code {
   transition: transform var(--transicion);
 }
 
-.salto-contenido:focus {
-  transform: translate(-50%, 0);
-}
+.salto-contenido:focus { transform: translate(-50%, 0); }
 
-/* --------------------------------------------------------------------------
-   4) BOTONES
-   .boton es la píldora base; las variantes solo cambian los colores.
-   Todos comparten: radio completo, tipografía sans, sombra cálida y un
-   pequeño levantamiento al pasar el cursor.
-   -------------------------------------------------------------------------- */
 .boton {
   display: inline-flex;
   align-items: center;
@@ -299,79 +144,25 @@ code {
   text-decoration: none;
   cursor: pointer;
   box-shadow: 0 12px 24px -18px rgba(45, 27, 78, 0.75);
-  transition: background-color var(--transicion),
-              color var(--transicion),
-              border-color var(--transicion),
-              transform var(--transicion),
-              box-shadow var(--transicion);
+  transition: background-color var(--transicion), color var(--transicion), border-color var(--transicion), transform var(--transicion), box-shadow var(--transicion);
 }
 
-/* Hover: sube 2px y cambia a magenta. El cambio de color es suave porque
-   se anima background-color (no un degradado). */
-.boton:hover {
-  background-color: var(--magenta);
-  transform: translateY(-2px);
-  box-shadow: 0 18px 32px -20px rgba(131, 28, 145, 0.85);
-}
+.boton:hover { background-color: var(--magenta); transform: translateY(-2px); box-shadow: 0 18px 32px -20px rgba(131, 28, 145, 0.85); }
 
-.boton:active {
-  transform: translateY(0);
-}
+.boton:active { transform: translateY(0); }
 
-/* Variante oscura (por defecto): morado de marca sobre fondos claros */
-.boton--oscuro {
-  background-color: var(--morado);
-  color: var(--crema-clara);
-}
+.boton--oscuro { background-color: var(--morado); color: var(--crema-clara); }
+.boton--oscuro:hover { background-color: var(--magenta); }
 
-.boton--oscuro:hover {
-  background-color: var(--magenta);
-}
+.boton--crema { background-color: var(--crema-clara); color: var(--morado-noche); box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.45); }
+.boton--crema:hover { background-color: var(--blanco); color: var(--morado-noche); box-shadow: 0 20px 38px -18px rgba(255, 112, 191, 0.45); }
 
-/* Variante clara para fondos oscuros (hero y bolsa) */
-.boton--crema {
-  background-color: var(--crema-clara);
-  color: var(--morado-noche);
-  box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.45);
-}
+.boton--fantasma { background-color: transparent; border-color: rgba(45, 27, 78, 0.18); color: var(--tinta); box-shadow: none; }
+.boton--fantasma:hover { background-color: var(--rosa-suave); border-color: var(--rosa-pastel); color: var(--magenta); box-shadow: none; }
 
-.boton--crema:hover {
-  background-color: var(--blanco);
-  color: var(--morado-noche);
-  box-shadow: 0 20px 38px -18px rgba(255, 112, 191, 0.45);
-}
+.boton--peligro { background-color: var(--rojo); color: var(--blanco); }
+.boton--peligro:hover { background-color: #8E2F3E; box-shadow: 0 18px 32px -20px rgba(166, 59, 75, 0.85); }
 
-/* Variante fantasma: solo borde, para acciones secundarias */
-.boton--fantasma {
-  background-color: transparent;
-  border-color: rgba(45, 27, 78, 0.18);
-  color: var(--tinta);
-  box-shadow: none;
-}
-
-.boton--fantasma:hover {
-  background-color: var(--rosa-suave);
-  border-color: var(--rosa-pastel);
-  color: var(--magenta);
-  box-shadow: none;
-}
-
-/* Variante de peligro: eliminar */
-.boton--peligro {
-  background-color: var(--rojo);
-  color: var(--blanco);
-}
-
-.boton--peligro:hover {
-  background-color: #8E2F3E;
-  box-shadow: 0 18px 32px -20px rgba(166, 59, 75, 0.85);
-}
-
-/* --------------------------------------------------------------------------
-   BOTÓN CIRCULAR DE SOLO ICONO (buscar, bolsa)
-   Fondo blanco, borde finísimo y sombra suave: parece una pieza de interfaz
-   moderna flotando sobre la crema.
-   -------------------------------------------------------------------------- */
 .icono-boton {
   position: relative;
   display: grid;
@@ -385,61 +176,20 @@ code {
   color: var(--tinta);
   cursor: pointer;
   box-shadow: 0 10px 22px -18px rgba(45, 27, 78, 0.55);
-  transition: background-color var(--transicion),
-              border-color var(--transicion),
-              color var(--transicion),
-              transform var(--transicion),
-              box-shadow var(--transicion);
+  transition: background-color var(--transicion), border-color var(--transicion), color var(--transicion), transform var(--transicion), box-shadow var(--transicion);
 }
 
-.icono-boton:hover {
-  background-color: var(--rosa-pastel);
-  border-color: transparent;
-  color: var(--magenta);
-  transform: translateY(-2px);
-  box-shadow: 0 16px 28px -18px rgba(131, 28, 145, 0.55);
-}
+.icono-boton:hover { background-color: var(--rosa-pastel); border-color: transparent; color: var(--magenta); transform: translateY(-2px); box-shadow: 0 16px 28px -18px rgba(131, 28, 145, 0.55); }
 
-/* Los SVG dentro de los botones heredan el color del texto */
-.icono-boton svg {
-  width: 20px;
-  height: 20px;
-}
+.icono-boton svg { width: 20px; height: 20px; }
 
-/* --------------------------------------------------------------------------
-   5) ACCESIBILIDAD Y ANIMACIONES
-   -------------------------------------------------------------------------- */
+:focus-visible { outline: 3px solid var(--frambuesa); outline-offset: 3px; }
 
-/* Foco visible y consistente para navegación con teclado.
-   Usamos el rosa frambuesa: destaca sobre crema y sobre morado. */
-:focus-visible {
-  outline: 3px solid var(--frambuesa);
-  outline-offset: 3px;
-}
+@keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
 
-/* Animación de flotación suave (reservada para piezas decorativas) */
-@keyframes flotar {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-12px); }
-}
+@keyframes aparecer { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-/* Animación de aparición para paneles, avisos y listas */
-@keyframes aparecer {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* Si el usuario prefiere menos movimiento, desactivamos animaciones */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-  }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }

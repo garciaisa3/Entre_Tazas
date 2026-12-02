@@ -1,28 +1,3 @@
-/* ==========================================================================
-   ENTRE TAZAS · layout.css
-   --------------------------------------------------------------------------
-   Estructura visual de las vistas:
-     1. Cabecera fija con navegación tipo píldora y buscador desplegable.
-     2. Hero morado profundo con bordes "pincelados".
-     3. Barra de beneficios (tarjetas claras con icono rosa).
-     4. Encabezados de sección reutilizables.
-     5. Tarjetas de especialidades (superficies oscuras destacadas).
-     6. Sección de café con marco oscuro.
-     7. Vistas (cada sección se comporta como una página aparte).
-     8. Vista "Nosotros" y sus valores.
-     9. Footer morado profundo con datos del equipo.
-    10. Responsive.
-
-   Regla estética del brief: alternar fondos claros (crema/blanco) con
-   superficies oscuras moradas para lograr un contraste marcado, y usar
-   acentos rosas solo en detalles (insignias, iconos, flechas, focos).
-   ========================================================================== */
-
-/* ==========================================================================
-   1) CABECERA / NAVEGACIÓN
-   Barra fija semitransparente con desenfoque. Los enlaces son píldoras:
-   el activo se rellena de morado profundo y el hover de rosa suave.
-   ========================================================================== */
 .cabecera {
   position: sticky;
   top: 0;
@@ -42,7 +17,6 @@
   min-height: 86px;
 }
 
-/* --- Logotipo de la marca --- */
 .marca {
   display: inline-flex;
   align-items: center;
@@ -51,7 +25,6 @@
   color: var(--tinta);
 }
 
-/* Cuadrado redondeado con degradado rosa: el "sello" de la marca */
 .marca__icono {
   display: grid;
   place-items: center;
@@ -64,10 +37,7 @@
   box-shadow: 0 12px 22px -14px rgba(131, 28, 145, 0.85);
 }
 
-.marca__icono svg {
-  width: 24px;
-  height: 24px;
-}
+.marca__icono svg { width: 24px; height: 24px; }
 
 .marca__texto {
   display: flex;
@@ -79,7 +49,6 @@
   letter-spacing: -0.01em;
 }
 
-/* Pequeño subtítulo en mayúsculas bajo el nombre */
 .marca__texto small {
   margin-top: 5px;
   font-family: var(--fuente-texto);
@@ -90,7 +59,6 @@
   color: var(--frambuesa);
 }
 
-/* --- Navegación central: enlaces tipo píldora --- */
 .navegacion__lista {
   display: flex;
   align-items: center;
@@ -107,17 +75,11 @@
   color: var(--tinta-suave);
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color var(--transicion),
-              color var(--transicion),
-              box-shadow var(--transicion);
+  transition: background-color var(--transicion), color var(--transicion), box-shadow var(--transicion);
 }
 
-.navegacion__enlace:hover {
-  background-color: rgba(213, 82, 163, 0.10);
-  color: var(--magenta);
-}
+.navegacion__enlace:hover { background-color: rgba(213, 82, 163, 0.10); color: var(--magenta); }
 
-/* La vista actual se marca con una píldora morada sólida */
 .navegacion__enlace[aria-current="page"] {
   background-color: var(--morado-noche);
   color: var(--crema-clara);
@@ -129,15 +91,12 @@
   color: var(--crema-clara);
 }
 
-/* --- Acciones de la derecha (buscar, bolsa, botón) --- */
 .cabecera__acciones {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-/* Contador rosa sobre el icono de la bolsa.
-   El anillo exterior usa el color de la cabecera para "recortar" el icono. */
 .icono-boton__contador {
   position: absolute;
   top: -5px;
@@ -156,13 +115,8 @@
   box-shadow: 0 0 0 3px var(--crema);
 }
 
-/* El CTA de la cabecera es más compacto que un botón normal */
-.cabecera__cta {
-  padding: 12px 22px;
-  font-size: 0.84rem;
-}
+.cabecera__cta { padding: 12px 22px; font-size: 0.84rem; }
 
-/* --- Barra de búsqueda desplegable bajo la cabecera --- */
 .buscador {
   border-top: 1px solid rgba(45, 27, 78, 0.06);
   background-color: var(--crema-hondo);
@@ -176,7 +130,6 @@
   padding-block: 14px;
 }
 
-/* Campo tipo píldora blanca con sombra suave */
 .buscador__input {
   flex: 1;
   padding: 13px 20px;
@@ -188,15 +141,9 @@
   transition: border-color var(--transicion), box-shadow var(--transicion);
 }
 
-.buscador__input::placeholder {
-  color: var(--tinta-tenue);
-}
+.buscador__input::placeholder { color: var(--tinta-tenue); }
 
-.buscador__input:focus {
-  outline: none;
-  border-color: var(--frambuesa);
-  box-shadow: var(--sombra-brillo);
-}
+.buscador__input:focus { outline: none; border-color: var(--frambuesa); box-shadow: var(--sombra-brillo); }
 
 .buscador__cerrar {
   display: grid;
@@ -213,17 +160,8 @@
   transition: background-color var(--transicion), color var(--transicion);
 }
 
-.buscador__cerrar:hover {
-  background-color: var(--rosa-pastel);
-  color: var(--magenta);
-}
+.buscador__cerrar:hover { background-color: var(--rosa-pastel); color: var(--magenta); }
 
-/* ==========================================================================
-   2) HERO
-   Banda morada profunda con dos halos rosas difuminados. Los bordes
-   "pincelados" son SVG absolutos cuyo relleno se sincroniza con la crema
-   de la página mediante la regla .hero__borde path (más abajo).
-   ========================================================================== */
 .hero {
   position: relative;
   overflow: hidden;
@@ -232,7 +170,6 @@
   color: var(--crema-clara);
 }
 
-/* Halo rosa superior derecho: aporta calidez y profundidad al morado */
 .hero::before {
   content: "";
   position: absolute;
@@ -246,7 +183,6 @@
   pointer-events: none;
 }
 
-/* Halo magenta inferior izquierdo: equilibra la composición */
 .hero::after {
   content: "";
   position: absolute;
@@ -260,29 +196,20 @@
   pointer-events: none;
 }
 
-/* Los bordes SVG toman el color crema de la página (no un hex fijo) */
 .hero__borde {
   position: absolute;
   left: 0;
   z-index: 3;
   width: 100%;
   height: 74px;
-  pointer-events: none; /* El borde no debe bloquear clics */
+  pointer-events: none;
 }
 
-.hero__borde path {
-  fill: var(--crema);
-}
+.hero__borde path { fill: var(--crema); }
 
-.hero__borde--arriba {
-  top: 0;
-}
+.hero__borde--arriba { top: 0; }
+.hero__borde--abajo { bottom: 0; }
 
-.hero__borde--abajo {
-  bottom: 0;
-}
-
-/* Rejilla del hero: texto a la izquierda, fotografía a la derecha */
 .hero__interior {
   position: relative;
   z-index: 2;
@@ -292,17 +219,9 @@
   gap: 56px;
 }
 
-.hero__texto {
-  max-width: 560px;
-  animation: aparecer 600ms ease-out both;
-}
+.hero__texto { max-width: 560px; animation: aparecer 600ms ease-out both; }
 
-/* Insignia del hero: rosa translúcido sobre el morado profundo */
-.hero .etiqueta {
-  border-color: rgba(255, 112, 191, 0.34);
-  background-color: rgba(255, 112, 191, 0.14);
-  color: #FFC4E2;
-}
+.hero .etiqueta { border-color: rgba(255, 112, 191, 0.34); background-color: rgba(255, 112, 191, 0.14); color: #FFC4E2; }
 
 .hero__titulo {
   margin: 18px 0 22px;
@@ -313,12 +232,7 @@
   color: var(--crema-clara);
 }
 
-.hero__parrafo {
-  max-width: 46ch;
-  font-size: 1.03rem;
-  line-height: 1.75;
-  color: var(--sobre-oscuro-suave);
-}
+.hero__parrafo { max-width: 46ch; font-size: 1.03rem; line-height: 1.75; color: var(--sobre-oscuro-suave); }
 
 .hero__acciones {
   display: flex;
@@ -328,7 +242,6 @@
   margin-top: 34px;
 }
 
-/* Enlace de texto sobre el fondo morado */
 .hero__enlace {
   display: inline-flex;
   align-items: center;
@@ -339,18 +252,11 @@
   font-weight: 600;
   color: var(--crema-clara);
   text-decoration: none;
-  transition: border-color var(--transicion),
-              color var(--transicion),
-              gap var(--transicion);
+  transition: border-color var(--transicion), color var(--transicion), gap var(--transicion);
 }
 
-.hero__enlace:hover {
-  border-color: var(--rosa-brillo);
-  color: var(--rosa-brillo);
-  gap: 12px;
-}
+.hero__enlace:hover { border-color: var(--rosa-brillo); color: var(--rosa-brillo); gap: 12px; }
 
-/* --- Fotografía del hero --- */
 .hero__imagen {
   position: relative;
   justify-self: center;
@@ -359,17 +265,13 @@
   animation: aparecer 700ms 100ms ease-out both;
 }
 
-/* Aro degradado rosa detrás de la foto: separa la imagen del fondo morado */
 .hero__imagen::before {
   content: "";
   position: absolute;
   z-index: -1;
   inset: -14px;
   border-radius: 54px;
-  background: linear-gradient(160deg,
-              rgba(255, 112, 191, 0.55) 0%,
-              rgba(131, 28, 145, 0.22) 55%,
-              rgba(131, 28, 145, 0) 78%);
+  background: linear-gradient(160deg, rgba(255, 112, 191, 0.55) 0%, rgba(131, 28, 145, 0.22) 55%, rgba(131, 28, 145, 0) 78%);
   pointer-events: none;
 }
 
@@ -382,7 +284,6 @@
   box-shadow: var(--sombra-oscura);
 }
 
-/* Sello circular "100% hecho a mano" con anillo punteado interior */
 .hero__sello {
   position: absolute;
   left: -16px;
@@ -407,23 +308,9 @@
   box-shadow: var(--sombra-oscura);
 }
 
-.hero__sello strong {
-  display: block;
-  margin: 2px 0;
-  font-family: var(--fuente-titulos);
-  font-size: 1.7rem;
-  letter-spacing: 0;
-  line-height: 1;
-}
+.hero__sello strong { display: block; margin: 2px 0; font-family: var(--fuente-titulos); font-size: 1.7rem; letter-spacing: 0; line-height: 1; }
 
-/* ==========================================================================
-   3) BARRA DE BENEFICIOS
-   Tarjetas claras (blanco) sobre la crema, con icono en cuadrado rosa.
-   Contrastan a propósito con las tarjetas oscuras de especialidades.
-   ========================================================================== */
-.beneficios {
-  padding: 84px 0 10px;
-}
+.beneficios { padding: 84px 0 10px; }
 
 .beneficios__grid {
   display: grid;
@@ -442,16 +329,10 @@
   border-radius: var(--radio-tarjeta);
   background-color: var(--blanco);
   box-shadow: var(--sombra-suave);
-  transition: transform var(--transicion),
-              box-shadow var(--transicion),
-              border-color var(--transicion);
+  transition: transform var(--transicion), box-shadow var(--transicion), border-color var(--transicion);
 }
 
-.beneficio:hover {
-  transform: translateY(-4px);
-  border-color: rgba(213, 82, 163, 0.32);
-  box-shadow: var(--sombra-media);
-}
+.beneficio:hover { transform: translateY(-4px); border-color: rgba(213, 82, 163, 0.32); box-shadow: var(--sombra-media); }
 
 .beneficio__icono {
   display: grid;
@@ -465,67 +346,25 @@
   color: var(--magenta);
 }
 
-/* El segundo beneficio alterna a crema/morado para no repetir el mismo tono */
 .beneficio:nth-child(2) .beneficio__icono {
   border-color: rgba(70, 44, 125, 0.14);
   background-color: var(--vainilla);
   color: var(--morado);
 }
 
-.beneficio__icono svg {
-  width: 27px;
-  height: 27px;
-}
+.beneficio__icono svg { width: 27px; height: 27px; }
 
-.beneficio__titulo {
-  margin-bottom: 4px;
-  font-size: 1.3rem;
-}
+.beneficio__titulo { margin-bottom: 4px; font-size: 1.3rem; }
+.beneficio__texto { font-size: 0.92rem; line-height: 1.6; color: var(--tinta-suave); }
 
-.beneficio__texto {
-  font-size: 0.92rem;
-  line-height: 1.6;
-  color: var(--tinta-suave);
-}
+.seccion__cabecera { max-width: 640px; margin-bottom: 42px; }
+.seccion__cabecera--centrada { margin-inline: auto; text-align: center; }
+.seccion__cabecera--centrada .etiqueta { justify-content: center; }
 
-/* ==========================================================================
-   4) ENCABEZADOS DE SECCIÓN (reutilizables)
-   ========================================================================== */
-.seccion__cabecera {
-  max-width: 640px;
-  margin-bottom: 42px;
-}
+.seccion__titulo { margin: 16px 0 14px; font-size: clamp(2rem, 3.6vw, 2.9rem); line-height: 1.1; }
+.seccion__texto { font-size: 1rem; line-height: 1.75; color: var(--tinta-suave); }
 
-.seccion__cabecera--centrada {
-  margin-inline: auto;
-  text-align: center;
-}
-
-.seccion__cabecera--centrada .etiqueta {
-  justify-content: center;
-}
-
-.seccion__titulo {
-  margin: 16px 0 14px;
-  font-size: clamp(2rem, 3.6vw, 2.9rem);
-  line-height: 1.1;
-}
-
-.seccion__texto {
-  font-size: 1rem;
-  line-height: 1.75;
-  color: var(--tinta-suave);
-}
-
-/* ==========================================================================
-   5) TARJETAS DE ESPECIALIDADES
-   Superficies oscuras protagonistas: degradados morados, borde fino claro,
-   fotografía con radio grande y flecha rosa brillante. Cada variante
-   cambia el degradado para que las tres tarjetas no se sientan idénticas.
-   ========================================================================== */
-.especialidades {
-  padding: 96px 0 104px;
-}
+.especialidades { padding: 96px 0 104px; }
 
 .especialidades__grid {
   display: grid;
@@ -544,61 +383,28 @@
   border-radius: var(--radio-xl);
   color: var(--crema-clara);
   box-shadow: var(--sombra-oscura);
-  transition: transform var(--transicion),
-              box-shadow var(--transicion),
-              border-color var(--transicion);
+  transition: transform var(--transicion), box-shadow var(--transicion), border-color var(--transicion);
 }
 
-/* Brillo rosa muy tenue en la parte superior de cada tarjeta */
 .especialidad::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(120% 60% at 50% 0%,
-              rgba(255, 112, 191, 0.20) 0%,
-              rgba(255, 112, 191, 0) 62%);
+  background: radial-gradient(120% 60% at 50% 0%, rgba(255, 112, 191, 0.20) 0%, rgba(255, 112, 191, 0) 62%);
   pointer-events: none;
 }
 
-/* El contenido queda por encima del brillo decorativo */
-.especialidad > * {
-  position: relative;
-  z-index: 1;
-}
+.especialidad > * { position: relative; z-index: 1; }
 
-.especialidad:hover {
-  transform: translateY(-8px);
-  border-color: rgba(255, 112, 191, 0.45);
-  box-shadow: 0 44px 84px -42px rgba(20, 8, 35, 0.90);
-}
+.especialidad:hover { transform: translateY(-8px); border-color: rgba(255, 112, 191, 0.45); box-shadow: 0 44px 84px -42px rgba(20, 8, 35, 0.90); }
 
-/* Tres degradados morados con distinto matiz y ángulo */
-.especialidad--rosa {
-  background-image: linear-gradient(160deg, #4A2E80 0%, #2D1B4E 100%);
-}
+.especialidad--rosa { background-image: linear-gradient(160deg, #4A2E80 0%, #2D1B4E 100%); }
+.especialidad--vainilla { background-image: linear-gradient(160deg, #3A2350 0%, #241339 100%); }
+.especialidad--lila { background-image: linear-gradient(160deg, #5B3A8E 0%, #2D1B4E 100%); }
 
-.especialidad--vainilla {
-  background-image: linear-gradient(160deg, #3A2350 0%, #241339 100%);
-}
+.especialidad__titulo { margin-bottom: 14px; font-size: 1.5rem; text-align: center; color: var(--crema-clara); }
 
-.especialidad--lila {
-  background-image: linear-gradient(160deg, #5B3A8E 0%, #2D1B4E 100%);
-}
-
-.especialidad__titulo {
-  margin-bottom: 14px;
-  font-size: 1.5rem;
-  text-align: center;
-  color: var(--crema-clara);
-}
-
-/* La figura ocupa el espacio libre para empujar el pie hacia abajo */
-.especialidad__figura {
-  display: grid;
-  place-items: center;
-  flex: 1;
-  padding: 8px 0 20px;
-}
+.especialidad__figura { display: grid; place-items: center; flex: 1; padding: 8px 0 20px; }
 
 .especialidad__imagen {
   width: 100%;
@@ -610,20 +416,10 @@
   box-shadow: 0 26px 44px -26px rgba(10, 4, 20, 0.85);
 }
 
-.especialidad__pie {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
+.especialidad__pie { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 
-.especialidad__texto {
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: var(--sobre-oscuro-suave);
-}
+.especialidad__texto { font-size: 0.9rem; line-height: 1.55; color: var(--sobre-oscuro-suave); }
 
-/* Botón circular rosa brillante con la flecha → */
 .especialidad__flecha {
   display: grid;
   place-items: center;
@@ -637,24 +433,12 @@
   line-height: 1;
   text-decoration: none;
   box-shadow: 0 14px 24px -14px rgba(255, 112, 191, 0.9);
-  transition: transform var(--transicion),
-              background-color var(--transicion),
-              box-shadow var(--transicion);
+  transition: transform var(--transicion), background-color var(--transicion), box-shadow var(--transicion);
 }
 
-.especialidad__flecha:hover {
-  transform: translateX(4px);
-  background-color: var(--crema-clara);
-  box-shadow: 0 18px 30px -16px rgba(255, 246, 235, 0.6);
-}
+.especialidad__flecha:hover { transform: translateX(4px); background-color: var(--crema-clara); box-shadow: 0 18px 30px -16px rgba(255, 246, 235, 0.6); }
 
-/* ==========================================================================
-   6) SECCIÓN DE CAFÉ (dos columnas)
-   El marco oscuro hace que la fotografía del café destaque sobre la crema.
-   ========================================================================== */
-.cafe {
-  padding: 30px 0 120px;
-}
+.cafe { padding: 30px 0 120px; }
 
 .cafe__interior {
   display: grid;
@@ -663,7 +447,6 @@
   gap: 68px;
 }
 
-/* Marco morado profundo que contiene la fotografía */
 .cafe__marco {
   position: relative;
   padding: 18px;
@@ -673,14 +456,8 @@
   box-shadow: var(--sombra-oscura);
 }
 
-.cafe__marco img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 24px;
-}
+.cafe__marco img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 24px; }
 
-/* Círculo rosa difuminado que asoma detrás del marco */
 .cafe__marco::after {
   content: "";
   position: absolute;
@@ -695,62 +472,21 @@
   filter: blur(4px);
 }
 
-.cafe__texto .seccion__titulo {
-  max-width: 16ch;
-}
+.cafe__texto .seccion__titulo { max-width: 16ch; }
+.cafe__parrafo { max-width: 46ch; line-height: 1.75; color: var(--tinta-suave); }
 
-.cafe__parrafo {
-  max-width: 46ch;
-  line-height: 1.75;
-  color: var(--tinta-suave);
-}
+.cafe__lista { display: grid; gap: 12px; margin: 24px 0 30px; }
 
-/* Lista de características del café con punto rosa */
-.cafe__lista {
-  display: grid;
-  gap: 12px;
-  margin: 24px 0 30px;
-}
+.cafe__lista li { display: flex; align-items: center; gap: 12px; font-size: 0.94rem; color: var(--tinta); }
 
-.cafe__lista li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 0.94rem;
-  color: var(--tinta);
-}
+.cafe__lista li::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background-image: var(--degradado-rosa); box-shadow: 0 0 0 4px rgba(213, 82, 163, 0.12); }
 
-.cafe__lista li::before {
-  content: "";
-  flex: none;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background-image: var(--degradado-rosa);
-  box-shadow: 0 0 0 4px rgba(213, 82, 163, 0.12);
-}
+.vista { animation: aparecer 320ms ease-out both; }
 
-/* ==========================================================================
-   7) VISTAS (cada sección se muestra como una página aparte)
-   ========================================================================== */
-.vista {
-  animation: aparecer 320ms ease-out both;
-}
+.vista [tabindex="-1"]:focus { outline: none; }
 
-/* El título recibe el foco al cambiar de vista (accesibilidad).
-   No dibujamos el anillo porque no es un control interactivo. */
-.vista [tabindex="-1"]:focus {
-  outline: none;
-}
+.nosotros { padding: 88px 0 26px; }
 
-/* ==========================================================================
-   8) VISTA NOSOTROS (historia + café)
-   ========================================================================== */
-.nosotros {
-  padding: 88px 0 26px;
-}
-
-/* Valores del negocio: píldoras blancas con borde fino y sombra suave */
 .nosotros__valores {
   display: flex;
   flex-wrap: wrap;
@@ -771,11 +507,6 @@
   box-shadow: var(--sombra-suave);
 }
 
-/* ==========================================================================
-   9) FOOTER
-   Cierre oscuro a juego con el hero. El borde pincelado superior toma la
-   crema de la página para que parezca un corte de papel.
-   ========================================================================== */
 .pie {
   position: relative;
   padding: 110px 0 34px;
@@ -783,96 +514,27 @@
   color: var(--sobre-oscuro-suave);
 }
 
-/* Borde superior pincelado: crema arriba, morado profundo debajo */
-.pie__borde {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 62px;
-  pointer-events: none;
-}
+.pie__borde { position: absolute; top: 0; left: 0; width: 100%; height: 62px; pointer-events: none; }
+.pie__borde path { fill: var(--crema); }
 
-.pie__borde path {
-  fill: var(--crema);
-}
+.pie__columnas { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 44px; }
 
-.pie__columnas {
-  display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
-  gap: 44px;
-}
+.pie__logo { display: block; margin-bottom: 14px; font-family: var(--fuente-titulos); font-size: 2rem; font-weight: 600; color: var(--crema-clara); }
 
-.pie__logo {
-  display: block;
-  margin-bottom: 14px;
-  font-family: var(--fuente-titulos);
-  font-size: 2rem;
-  font-weight: 600;
-  color: var(--crema-clara);
-}
+.pie__descripcion { max-width: 34ch; font-size: 0.9rem; line-height: 1.7; color: var(--sobre-oscuro-suave); }
 
-.pie__descripcion {
-  max-width: 34ch;
-  font-size: 0.9rem;
-  line-height: 1.7;
-  color: var(--sobre-oscuro-suave);
-}
+.pie__titulo { margin-bottom: 18px; font-family: var(--fuente-texto); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rosa-brillo); }
 
-/* Títulos de columna: etiquetas sans en rosa brillante */
-.pie__titulo {
-  margin-bottom: 18px;
-  font-family: var(--fuente-texto);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--rosa-brillo);
-}
+.pie__lista { display: grid; gap: 10px; }
 
-.pie__lista {
-  display: grid;
-  gap: 10px;
-}
+.pie__lista a { font-size: 0.9rem; color: var(--sobre-oscuro-suave); text-decoration: none; transition: color var(--transicion), padding-left var(--transicion); }
+.pie__lista a:hover { color: var(--crema-clara); padding-left: 4px; }
 
-.pie__lista a {
-  font-size: 0.9rem;
-  color: var(--sobre-oscuro-suave);
-  text-decoration: none;
-  transition: color var(--transicion), padding-left var(--transicion);
-}
+.pie__direccion { display: grid; gap: 10px; font-style: normal; font-size: 0.9rem; line-height: 1.65; color: var(--sobre-oscuro-suave); }
+.pie__direccion a { color: var(--sobre-oscuro-suave); text-decoration: none; }
+.pie__direccion a:hover { color: var(--crema-clara); text-decoration: underline; }
 
-.pie__lista a:hover {
-  color: var(--crema-clara);
-  padding-left: 4px;
-}
-
-/* Dirección de contacto */
-.pie__direccion {
-  display: grid;
-  gap: 10px;
-  font-style: normal;
-  font-size: 0.9rem;
-  line-height: 1.65;
-  color: var(--sobre-oscuro-suave);
-}
-
-.pie__direccion a {
-  color: var(--sobre-oscuro-suave);
-  text-decoration: none;
-}
-
-.pie__direccion a:hover {
-  color: var(--crema-clara);
-  text-decoration: underline;
-}
-
-/* Redes sociales: círculos con borde fino que se encienden en rosa */
-.pie__redes {
-  display: flex;
-  gap: 10px;
-  margin-top: 20px;
-}
+.pie__redes { display: flex; gap: 10px; margin-top: 20px; }
 
 .pie__red {
   display: grid;
@@ -882,35 +544,16 @@
   border: 1px solid rgba(255, 246, 235, 0.22);
   border-radius: 50%;
   color: var(--crema-clara);
-  transition: background-color var(--transicion),
-              border-color var(--transicion),
-              color var(--transicion),
-              transform var(--transicion);
+  transition: background-color var(--transicion), border-color var(--transicion), color var(--transicion), transform var(--transicion);
 }
 
-.pie__red:hover {
-  background-color: rgba(255, 112, 191, 0.16);
-  border-color: rgba(255, 112, 191, 0.55);
-  color: var(--rosa-brillo);
-  transform: translateY(-2px);
-}
+.pie__red:hover { background-color: rgba(255, 112, 191, 0.16); border-color: rgba(255, 112, 191, 0.55); color: var(--rosa-brillo); transform: translateY(-2px); }
+.pie__red svg { width: 18px; height: 18px; }
 
-.pie__red svg {
-  width: 18px;
-  height: 18px;
-}
-
-/* --- Bloque de integrantes del grupo (requisito de la evaluación) --- */
-.pie__equipo {
-  margin-top: 52px;
-  padding-top: 34px;
-  border-top: 1px solid rgba(255, 246, 235, 0.14);
-}
+.pie__equipo { margin-top: 52px; padding-top: 34px; border-top: 1px solid rgba(255, 246, 235, 0.14); }
 
 .integrantes {
   display: grid;
-  /* auto-fit: con 2 integrantes ocupan 2 columnas; con 3, tres columnas.
-     Así no queda un hueco vacío si el grupo tiene menos personas. */
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 14px;
   margin-top: 16px;
@@ -929,248 +572,58 @@
   transition: background-color var(--transicion), border-color var(--transicion);
 }
 
-.integrante:hover {
-  background-color: rgba(255, 246, 235, 0.10);
-  border-color: rgba(255, 112, 191, 0.32);
-}
+.integrante:hover { background-color: rgba(255, 246, 235, 0.10); border-color: rgba(255, 112, 191, 0.32); }
 
-.integrante__nombre {
-  font-family: var(--fuente-titulos);
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--crema-clara);
-}
+.integrante__nombre { font-family: var(--fuente-titulos); font-size: 1.05rem; font-weight: 600; color: var(--crema-clara); }
 
-/* --- Línea legal final --- */
-.pie__legal {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 34px;
-  padding-top: 22px;
-  border-top: 1px solid rgba(255, 246, 235, 0.14);
-  font-size: 0.78rem;
-  color: var(--sobre-oscuro-tenue);
-}
+.pie__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 34px; padding-top: 22px; border-top: 1px solid rgba(255, 246, 235, 0.14); font-size: 0.78rem; color: var(--sobre-oscuro-tenue); }
 
-/* ==========================================================================
-   10) RESPONSIVE
-   Puntos de quiebre:
-     - 1080px: tablet horizontal (el hero se estrecha).
-     - 900px:  tablet vertical (hero y café pasan a una columna).
-     - 620px:  celular (navegación en segunda fila y tipografía menor).
-   ========================================================================== */
-
-/* --- Tablets horizontales y laptops pequeñas --- */
 @media (max-width: 1080px) {
-  .hero {
-    padding: 112px 0 124px;
-  }
-
-  .hero__interior {
-    gap: 36px;
-  }
-
-  .navegacion__lista {
-    gap: 2px;
-  }
-
-  .navegacion__enlace {
-    padding-inline: 12px;
-  }
-
-  .pie__columnas {
-    gap: 32px;
-  }
+  .hero { padding: 112px 0 124px; }
+  .hero__interior { gap: 36px; }
+  .navegacion__lista { gap: 2px; }
+  .navegacion__enlace { padding-inline: 12px; }
+  .pie__columnas { gap: 32px; }
 }
 
-/* --- Tablets verticales --- */
 @media (max-width: 900px) {
-  /* El hero pasa a una sola columna con la fotografía centrada */
-  .hero__interior {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-
-  .hero__texto {
-    max-width: 620px;
-    margin-inline: auto;
-  }
-
-  .hero__parrafo {
-    margin-inline: auto;
-  }
-
-  .hero__acciones {
-    justify-content: center;
-  }
-
-  .hero__imagen {
-    max-width: 400px;
-    margin-top: 12px;
-  }
-
-  .hero__sello {
-    left: 0;
-    bottom: 12px;
-    width: 100px;
-    height: 100px;
-    padding: 12px;
-    font-size: 0.44rem;
-  }
-
-  .hero__sello strong {
-    font-size: 1.35rem;
-  }
-
-  /* Beneficios en una columna, centrados */
-  .beneficios__grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    max-width: 560px;
-  }
-
-  /* Especialidades en una columna centrada */
-  .especialidades__grid {
-    grid-template-columns: 1fr;
-    max-width: 420px;
-    margin-inline: auto;
-  }
-
-  .especialidad {
-    min-height: 0;
-  }
-
-  /* Café en una columna: imagen arriba y texto debajo */
-  .cafe__interior {
-    grid-template-columns: 1fr;
-    gap: 44px;
-  }
-
-  .cafe__marco {
-    max-width: 520px;
-    margin-inline: auto;
-  }
-
-  .cafe__texto .seccion__titulo {
-    max-width: none;
-  }
-
-  /* Footer: dos columnas y equipo en una sola columna */
-  .pie__columnas {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 40px;
-  }
-
-  .integrantes {
-    grid-template-columns: 1fr;
-    max-width: 520px;
-  }
+  .hero__interior { grid-template-columns: 1fr; text-align: center; }
+  .hero__texto { max-width: 620px; margin-inline: auto; }
+  .hero__parrafo { margin-inline: auto; }
+  .hero__acciones { justify-content: center; }
+  .hero__imagen { max-width: 400px; margin-top: 12px; }
+  .hero__sello { left: 0; bottom: 12px; width: 100px; height: 100px; padding: 12px; font-size: 0.44rem; }
+  .hero__sello strong { font-size: 1.35rem; }
+  .beneficios__grid { grid-template-columns: 1fr; gap: 16px; max-width: 560px; }
+  .especialidades__grid { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; }
+  .especialidad { min-height: 0; }
+  .cafe__interior { grid-template-columns: 1fr; gap: 44px; }
+  .cafe__marco { max-width: 520px; margin-inline: auto; }
+  .cafe__texto .seccion__titulo { max-width: none; }
+  .pie__columnas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+  .integrantes { grid-template-columns: 1fr; max-width: 520px; }
 }
 
-/* --- Celulares --- */
 @media (max-width: 620px) {
-  /* La cabecera se reparte en dos filas: marca/acciones y navegación */
-  .cabecera__interior {
-    flex-wrap: wrap;
-    gap: 12px;
-    padding-block: 12px;
-    min-height: 0;
-  }
-
-  .navegacion {
-    order: 3;
-    width: 100%;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .navegacion::-webkit-scrollbar {
-    display: none;
-  }
-
-  .navegacion__lista {
-    justify-content: center;
-    gap: 4px;
-    padding-bottom: 4px;
-  }
-
-  .navegacion__enlace {
-    padding: 8px 12px;
-    font-size: 0.82rem;
-  }
-
-  /* El botón "Pedir ahora" se oculta para no saturar la barra */
-  .cabecera__cta {
-    display: none;
-  }
-
-  .marca__texto {
-    font-size: 1.28rem;
-  }
-
-  .hero {
-    padding: 96px 0 108px;
-  }
-
-  .hero__borde {
-    height: 52px;
-  }
-
-  .hero__foto {
-    border-radius: 28px;
-  }
-
-  .hero__imagen::before {
-    inset: -10px;
-    border-radius: 38px;
-  }
-
-  .hero__sello {
-    width: 92px;
-    height: 92px;
-    padding: 10px;
-    font-size: 0.4rem;
-  }
-
-  .hero__sello strong {
-    font-size: 1.2rem;
-  }
-
-  .beneficios {
-    padding-top: 60px;
-  }
-
-  .beneficio {
-    padding: 18px 20px;
-  }
-
-  .beneficio__icono {
-    width: 52px;
-    height: 52px;
-    border-radius: 16px;
-  }
-
-  .especialidades {
-    padding: 72px 0 80px;
-  }
-
-  .cafe {
-    padding-bottom: 88px;
-  }
-
-  .pie {
-    padding-top: 92px;
-  }
-
-  .pie__columnas {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-
-  .pie__legal {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+  .cabecera__interior { flex-wrap: wrap; gap: 12px; padding-block: 12px; min-height: 0; }
+  .navegacion { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .navegacion::-webkit-scrollbar { display: none; }
+  .navegacion__lista { justify-content: center; gap: 4px; padding-bottom: 4px; }
+  .navegacion__enlace { padding: 8px 12px; font-size: 0.82rem; }
+  .cabecera__cta { display: none; }
+  .marca__texto { font-size: 1.28rem; }
+  .hero { padding: 96px 0 108px; }
+  .hero__borde { height: 52px; }
+  .hero__foto { border-radius: 28px; }
+  .hero__imagen::before { inset: -10px; border-radius: 38px; }
+  .hero__sello { width: 92px; height: 92px; padding: 10px; font-size: 0.4rem; }
+  .hero__sello strong { font-size: 1.2rem; }
+  .beneficios { padding-top: 60px; }
+  .beneficio { padding: 18px 20px; }
+  .beneficio__icono { width: 52px; height: 52px; border-radius: 16px; }
+  .especialidades { padding: 72px 0 80px; }
+  .cafe { padding-bottom: 88px; }
+  .pie { padding-top: 92px; }
+  .pie__columnas { grid-template-columns: 1fr; gap: 32px; }
+  .pie__legal { flex-direction: column; align-items: flex-start; }
 }

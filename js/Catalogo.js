@@ -1,19 +1,5 @@
-/* ==========================================================================
-   ENTRE TAZAS · Catalogo.js
-   --------------------------------------------------------------------------
-   El catálogo es la clase que coordina la colección de productos:
-     - Se carga desde el Almacen.
-     - Crea, actualiza, elimina y busca productos.
-     - Sabe dibujar las tarjetas en pantalla (render) usando plantillas.
-     - Avisa a la interfaz mediante el callback "alCambiar".
-
-   Toda la lógica de negocio de los productos vive aquí o en Producto;
-   app.js solo conecta los eventos del HTML con estos métodos.
-   ========================================================================== */
 'use strict';
 
-/* Iconos SVG reutilizados en los botones de cada tarjeta.
-   Se dibujan con "currentColor" para heredar el color del botón. */
 const ICONOS_ACCION = {
   editar: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -31,13 +17,6 @@ const ICONOS_ACCION = {
 };
 
 class Catalogo {
-  /**
-   * @param {Object} opciones
-   * @param {HTMLElement} opciones.contenedor  Donde se dibujan las tarjetas.
-   * @param {HTMLElement} opciones.estadoVacio Bloque que se muestra sin resultados.
-   * @param {Almacen}     opciones.almacen     Fuente de persistencia.
-   * @param {Function}    opciones.alCambiar   Callback al terminar cada cambio.
-   */
   constructor(opciones) {
     this.contenedor = opciones.contenedor;
     this.estadoVacio = opciones.estadoVacio;
@@ -49,47 +28,27 @@ class Catalogo {
     this.modoAdmin = false;
   }
 
-  /* =============================== GETTERS =============================== */
+  get total() { return this.productos.length; }
 
-  /** Cantidad total de productos (sin contar el filtro de búsqueda). */
-  get total() {
-    return this.productos.length;
-  }
-
-  /** Suma de todas las unidades en stock. */
   get unidades() {
     return this.productos.reduce((total, producto) => total + producto.stock, 0);
   }
 
-  /** Valor monetario total del inventario. */
   get valorInventario() {
     return this.productos.reduce((total, producto) => total + producto.valorInventario, 0);
   }
 
-  /** Productos que cumplen el filtro de búsqueda actual. */
   get visibles() {
     const busqueda = this.filtro.trim().toLowerCase();
-    if (!busqueda) {
-      return this.productos;
-    }
+    if (!busqueda) return this.productos;
     return this.productos.filter((producto) => {
       const texto = `${producto.nombre} ${producto.descripcion}`.toLowerCase();
       return texto.includes(busqueda);
     });
   }
 
-  /* ============================== CONSULTAS ============================== */
+  obtener(id) { return this.productos.find((producto) => producto.id === id) || null; }
 
-  /** Busca un producto por id. Devuelve null si no existe. */
-  obtener(id) {
-    return this.productos.find((producto) => producto.id === id) || null;
-  }
-
-  /**
-   * Verifica que no haya dos productos con el mismo nombre
-   * (sin distinguir mayúsculas). Lanza ErrorValidacion si se repite,
-   * así el mismo mecanismo de errores del formulario muestra el mensaje.
-   */
   _verificarNombreUnico(nombre, idExcluir = null) {
     const repetido = this.productos.some((producto) => {
       return producto.id !== idExcluir && producto.nombre.toLowerCase() === nombre.toLowerCase();
@@ -100,17 +59,8 @@ class Catalogo {
     }
   }
 
-  /** Guarda en el almacenamiento. Puede lanzar ErrorAlmacen. */
-  _guardar() {
-    this.almacen.guardarProductos(this.productos);
-  }
+  _guardar() { this.almacen.guardarProductos(this.productos); }
 
-  /* ============================== COMANDOS ============================== */
-
-  /**
-   * Crea un producto a partir de los datos crudos del formulario.
-   * Producto se encarga de normalizar y validar; si falla, el error sube.
-   */
   crear(datos) {
     const producto = new Producto(datos);
     this._verificarNombreUnico(producto.nombre);
@@ -119,7 +69,7 @@ class Catalogo {
     try {
       this._guardar();
     } catch (error) {
-      this.productos.shift(); // Revertimos el cambio en memoria si no se pudo guardar.
+      this.productos.shift();
       throw error;
     }
 
@@ -127,24 +77,15 @@ class Catalogo {
     return producto;
   }
 
-  /**
-   * Actualiza un producto existente. El producto conserva su id y su fecha
-   * de creación; el método actualizar() del modelo valida todo antes de
-   * modificar cualquier atributo (incluida la imagen).
-   */
   actualizar(id, datos) {
     const producto = this.obtener(id);
-    if (!producto) {
-      throw new Error('El producto que intentas editar ya no existe.');
-    }
+    if (!producto) throw new Error('El producto que intentas editar ya no existe.');
 
-    // Validamos el nombre propuesto antes de tocar el objeto.
     const nombrePropuesto = datos.nombre !== undefined
       ? Producto.normalizarTexto(datos.nombre)
       : producto.nombre;
     this._verificarNombreUnico(nombrePropuesto, id);
 
-    // Guardamos una copia para poder revertir si el almacenamiento falla.
     const anterior = producto.aJSON();
     producto.actualizar(datos);
 
@@ -159,18 +100,15 @@ class Catalogo {
     return producto;
   }
 
-  /** Elimina definitivamente un producto del catálogo. */
   eliminar(id) {
     const indice = this.productos.findIndex((producto) => producto.id === id);
-    if (indice === -1) {
-      throw new Error('El producto que intentas eliminar ya no existe.');
-    }
+    if (indice === -1) throw new Error('El producto que intentas eliminar ya no existe.');
 
     const [eliminado] = this.productos.splice(indice, 1);
     try {
       this._guardar();
     } catch (error) {
-      this.productos.splice(indice, 0, eliminado); // Revertimos.
+      this.productos.splice(indice, 0, eliminado);
       throw error;
     }
 
@@ -178,31 +116,16 @@ class Catalogo {
     return eliminado;
   }
 
-  /** Aplica un texto de búsqueda y vuelve a dibujar la vitrina. */
   filtrar(texto = '') {
     this.filtro = String(texto);
     this.render();
   }
 
-  /**
-   * Activa o desactiva los controles de administración de las tarjetas.
-   * El visitante ve solo el botón "Agregar"; el administrador ve además
-   * "Editar" y "Eliminar". Al cambiar, se vuelve a dibujar la vitrina.
-   *
-   * @param {boolean} activo  true si hay una sesión de administrador abierta.
-   */
   establecerModoAdmin(activo) {
     this.modoAdmin = Boolean(activo);
     this.render();
   }
 
-  /* =============================== VISTA =============================== */
-
-  /**
-   * Dibuja todas las tarjetas visibles dentro del contenedor.
-   * Usamos innerHTML con una sola escritura (más eficiente que crear nodo
-   * por nodo) y escapamos todos los textos del usuario con Utilidades.escapar.
-   */
   render() {
     const visibles = this.visibles;
 
@@ -217,14 +140,12 @@ class Catalogo {
     this.alCambiar(this);
   }
 
-  /** Plantilla HTML de una tarjeta de producto. */
   _tarjeta(producto) {
     const id = Utilidades.escapar(producto.id);
     const nombre = Utilidades.escapar(producto.nombre);
     const descripcion = Utilidades.escapar(producto.descripcion);
     const imagen = Utilidades.escapar(producto.imagen);
 
-    // Deshabilitamos "Agregar" si no hay stock disponible.
     const deshabilitado = producto.stock > 0 ? '' : ' disabled';
     const tituloAgregar = producto.stock > 0
       ? `Agregar ${nombre} a la bolsa`
@@ -257,15 +178,8 @@ class Catalogo {
     `;
   }
 
-  /**
-   * Botones de edición y eliminación. Solo se incluyen cuando hay una
-   * sesión de administrador activa: así el visitante ni siquiera ve los
-   * controles, y no basta con ocultarlos con CSS.
-   */
   _accionesAdmin(nombre) {
-    if (!this.modoAdmin) {
-      return '';
-    }
+    if (!this.modoAdmin) return '';
 
     return `
       <button type="button" class="accion accion--editar"
@@ -280,30 +194,20 @@ class Catalogo {
     `;
   }
 
-  /**
-   * Si una imagen no carga (URL rota), la cambia por la ilustración
-   * de respaldo. Se usa el atributo data-respaldo para no entrar en un
-   * bucle infinito si el respaldo también fallara.
-   */
   _prepararImagenes() {
     Utilidades.qsa('.tarjeta-producto__imagen', this.contenedor).forEach((imagen) => {
       imagen.addEventListener('error', () => {
-        if (imagen.dataset.respaldo === 'si') {
-          return;
-        }
+        if (imagen.dataset.respaldo === 'si') return;
         imagen.dataset.respaldo = 'si';
         imagen.src = Producto.IMAGEN_POR_DEFECTO;
       });
     });
   }
 
-  /** Cambia el texto del bloque vacío según si hay filtro o no. */
   _actualizarEstadoVacio() {
     const titulo = this.estadoVacio.querySelector('.estado-vacio__titulo');
     const texto = this.estadoVacio.querySelector('.estado-vacio__texto');
-    if (!titulo || !texto) {
-      return;
-    }
+    if (!titulo || !texto) return;
 
     if (this.filtro.trim()) {
       titulo.textContent = 'Sin resultados';
